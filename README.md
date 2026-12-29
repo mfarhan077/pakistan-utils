@@ -55,6 +55,27 @@ is_valid_postal_code("54000")           # True
 format_plate("lea1234")                 # 'LEA-1234'
 ```
 
+## Command line
+
+After installation, check one value at a time with `python -m pakistan_utils`.
+Quote values containing spaces. For example, using sample data:
+
+```bash
+python -m pakistan_utils cnic 35202-1234567-1
+python -m pakistan_utils mobile "+92 300 1234567"
+python -m pakistan_utils iban "PK36 SCBL 0000 0011 2345 6702"
+```
+
+The mobile example prints:
+
+```json
+{"valid": true, "e164": "+923001234567", "local": "0300-1234567", "network": "Jazz"}
+```
+
+Valid input returns the parser's fields and exits with `0`. Invalid input
+prints `{"valid": false}` and exits with `1`. Missing arguments or an
+unknown command produce a usage error (exit `2`).
+
 ## Features
 
 - **CNIC** — structural validation (13 digits, dashed or plain), canonical formatting, gender from the final digit
@@ -73,7 +94,6 @@ format_plate("lea1234")                 # 'LEA-1234'
 - NTN (National Tax Number) validation
 - Urdu amount-to-words
 - Bank name lookup from IBAN bank code
-- CLI for quick checks
 
 ## Contributing
 
